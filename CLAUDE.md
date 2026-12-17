@@ -159,10 +159,3 @@ or external automation to write application manifests.
 - **[docs/domains/storage/architecture-future.md](docs/domains/storage/architecture-future.md)** — **FUTURE IDEA (not implemented):** tiered storage — local CSI (OpenEBS/ZFS LocalPV) + VolSync restore-based DR as the default, Longhorn only for live-availability-critical apps, native backups for DBs. Separates the CSI layer (provision/mount) from the backup layer (VolSync/pvc-plumber). Revisit after the pvc-plumber v4 campaign stabilizes; do not act on it now.
 - **pvc-plumber v4.0.2 is live and proven in permissive mode:** 24 operator-managed PVCs across 18 namespaces, 24/24 DR_COMPLETE before the full cluster nuke. PostHog and Redis are backup-exempt; CNPG stays native Barman/S3. See `docs/pvc-plumber-v4-migration-readiness.md`.
 
-## Mink capture
-
-Keep Mink updated during substantive work. Mink hooks may track session activity automatically, but durable project knowledge still needs explicit capture with `mink note` or the `/mink:note` skill.
-
-Capture decisions that change architecture or operations, verified bug root causes, live-system gotchas, reusable patterns, and future-operator context. Do not capture routine edits, raw command output, or unverified hypotheses.
-
-Use `mink note --project talos-argocd-proxmox --category resources` for durable runbooks/gotchas/patterns and `--category projects` for active decisions or followups. Mention saved Mink note paths in the final response.

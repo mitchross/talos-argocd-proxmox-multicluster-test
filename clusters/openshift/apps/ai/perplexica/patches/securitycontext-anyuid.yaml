@@ -13,7 +13,7 @@ spec:
   template:
     spec:
       # ndots:2 — the seed-config init does `apk add jq`, and OpenShift injects
-      # `options ndots:5` + extra node search suffixes (sno-ai-lab.vanillax.xyz,
+      # `options ndots:5` + extra node search suffixes (the cluster domain,
       # lan) into resolv.conf. With ndots:5 alpine's musl `apk` resolver treats
       # dl-cdn.alpinelinux.org (3 dots) as non-FQDN, walks the search list, and
       # fails → "DNS: no address for host". ndots:2 makes the 3-dot CDN resolve

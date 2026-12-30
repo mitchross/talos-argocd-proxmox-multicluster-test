@@ -6,7 +6,7 @@ kind: Kustomization
 helmCharts:
   - name: local-path-provisioner
     repo: https://charts.containeroo.ch
-    version: 0.0.37
+    version: 0.0.40
     releaseName: local-path-provisioner
     namespace: local-path-storage
     includeCRDs: false

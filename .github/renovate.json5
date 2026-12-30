@@ -16,6 +16,7 @@
   },
   prHourlyLimit: 3,
   enabledManagers: [
+    'github-actions',
     'helm-values',
     'kubernetes',
     'kustomize',

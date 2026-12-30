@@ -48,13 +48,13 @@ jobs:
         run: mkdocs build
 
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.event.repository.has_pages
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.event.repository.has_pages && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
